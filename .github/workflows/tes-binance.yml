@@ -1,0 +1,24 @@
+name: Tes koneksi
+
+on:
+  workflow_dispatch:
+
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Harga BTC dari data-api.binance.vision
+        run: |
+          curl -s -w "\nKode HTTP: %{http_code}\n" "https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT"
+
+      - name: Data candle 4h (yang dipakai bot)
+        run: |
+          curl -s -w "\nKode HTTP: %{http_code}\n" "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=2"
+
+      - name: Alamat utama api.binance.com
+        run: |
+          curl -s -w "\nKode HTTP: %{http_code}\n" "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT"
+
+      - name: Telegram bisa dijangkau
+        run: |
+          curl -s -o /dev/null -w "Kode HTTP Telegram: %{http_code}\n" https://api.telegram.org
