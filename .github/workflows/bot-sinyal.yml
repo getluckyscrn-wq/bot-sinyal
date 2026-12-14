@@ -34,6 +34,6 @@ jobs:
           COINS: "btc,eth,sol"
           INTERVAL: "4h"
           JENDELA_MENIT: "15"
-          RINGKASAN_JAM_WIB: "7,19"
+          RINGKASAN_JAM_WIB: "7,14,20,21"
           PAKSA_RINGKASAN: ${{ github.event_name == 'workflow_dispatch' && inputs.ringkasan }}
         run: ./target/release/bot_cloud
