@@ -1,14 +1,12 @@
 name: Bot Sinyal
 
 on:
-  schedule:
-    - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
     inputs:
       ringkasan:
         description: "Kirim ringkasan sekarang?"
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: bot-sinyal
@@ -34,6 +32,6 @@ jobs:
           COINS: "btc,eth,sol"
           INTERVAL: "4h"
           JENDELA_MENIT: "15"
-          RINGKASAN_JAM_WIB: "7,14,20,21"
+          RINGKASAN_JAM_WIB: "3,7,11,15,19,23"
           PAKSA_RINGKASAN: ${{ github.event_name == 'workflow_dispatch' && inputs.ringkasan }}
         run: ./target/release/bot_cloud
