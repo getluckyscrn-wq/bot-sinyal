@@ -29,7 +29,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          COINS: "btc,eth,sol"
+          COINS: "btc,eth,sol,hype"
           INTERVAL: "4h"
           JENDELA_MENIT: "15"
           RINGKASAN_JAM_WIB: "3,7,11,15,19,23"
